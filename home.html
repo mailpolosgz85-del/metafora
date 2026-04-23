@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infografis Majas - Home</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1e293b;
+      --accent: #ffcc00; /* Kuning menyala */
+      --accent-glow: rgba(255, 204, 0, 0.6); 
+      --border: rgba(0, 0, 0, 0.08);
+    }
+
+    /* Menghilangkan kotak biru & reset */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    /* Animasi masuk halaman elegan */
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+      animation: fadeInPage 0.8s ease-out;
+    }
+
+    @keyframes fadeInPage {
+      from { opacity: 0; filter: blur(5px); }
+      to { opacity: 1; filter: blur(0); }
+    }
+
+    /* Navbar Pojok Kanan */
+    .navbar {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text);
+      background: white;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .nav-link:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 10px 20px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    header {
+      text-align: center;
+      padding: 120px 20px 60px;
+    }
+
+    header h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+
+    header p { color: #64748b; font-size: 1.1rem; }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Card dengan Efek Kuning Menyala */
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 40px;
+      border: 1px solid var(--border);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      opacity: 0;
+      transform: translateY(40px);
+      position: relative;
+    }
+
+    .card.show { opacity: 1; transform: translateY(0); }
+
+    .card:hover {
+      transform: translateY(-15px);
+      border-color: var(--accent);
+      box-shadow: 0 25px 50px var(--accent-glow), 
+                  0 0 20px rgba(255, 204, 0, 0.2);
+    }
+
+    .icon-box {
+      width: 55px;
+      height: 55px;
+      background: rgba(255, 204, 0, 0.1);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+      color: var(--accent);
+      font-size: 26px;
+      transition: 0.3s;
+    }
+
+    .card:hover .icon-box {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    .card h2 { margin: 0 0 15px 0; font-size: 1.6rem; font-weight: 700; }
+    ul { padding-left: 20px; line-height: 1.8; color: #475569; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td { border: 1px solid var(--border); padding: 14px; text-align: left; }
+    th { background: rgba(255, 204, 0, 0.1); }
+
+    /* Galeri Visual Akhir */
+    .visual-gallery {
+      padding: 100px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .visual-gallery h2 { font-size: 2.2rem; margin-bottom: 50px; font-weight: 800; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      height: 320px;
+      border: 1px solid var(--border);
+      transition: 0.4s ease;
+    }
+
+    .gallery-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px var(--accent-glow);
+      transform: scale(1.02);
+    }
+
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+    .gallery-item:hover img { transform: scale(1.1); }
+
+    .overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.95));
+      color: white;
+      padding: 25px;
+      text-align: left;
+    }
+
+    .overlay span { color: var(--accent); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; }
+    .overlay p { margin: 5px 0 0; font-style: italic; }
+
+    footer { text-align: center; padding: 80px 20px; color: #94a3b8; border-top: 1px solid var(--border); }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2.4rem; }
+      .navbar { position: static; display: flex; justify-content: center; padding-top: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="kelompok.html" class="nav-link" id="btn-kelompok">
+    Kelompok Saya <i class="ri-arrow-right-line"></i>
+  </a>
+</nav>
+
+<header>
+  <h1>Infografis Majas</h1>
+  <p>Seni mengolah kata agar bahasa lebih indah dan bermakna</p>
+</header>
+
+<div class="container" style="display: block; max-width: 1000px;">
+  <div class="card" style="opacity: 1; transform: translateY(0);">
+    <div class="icon-box"><i class="ri-book-open-line"></i></div>
+    
+    <section>
+      <h2>1. Pengertian & Landasan Teoretis</h2>
+      <p>Secara linguistik, majas adalah pemanfaatan kekayaan bahasa untuk memperoleh efek tertentu yang membuat sebuah karya sastra atau kalimat menjadi lebih hidup. Majas beroperasi dengan menggeser makna dari <b>Denotatif</b> (makna asli) menjadi <b>Konotatif</b> (makna tambahan).</p>
+      
+      <h3 style="margin-top: 20px; font-size: 1.1rem;">Ciri-Ciri Utama:</h3>
+      <ul>
+        <li><b>Diksi Imajinatif:</b> Memilih kata yang mampu membangkitkan citraan visual atau sensorik.</li>
+        <li><b>Penyimpangan Makna:</b> Menggunakan perumpamaan yang secara logika literal tidak mungkin terjadi (contoh: benda mati bernapas).</li>
+        <li><b>Struktur Retoris:</b> Memiliki pola penekanan melalui perbandingan, pertentangan, atau pengulangan (repetisi).</li>
+      </ul>
+    </section>
+
+    <hr style="margin: 40px 0; border: 0; border-top: 1px solid var(--border);">
+
+    <section>
+      <h2>2. Klasifikasi & Contoh Mendalam</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <div>
+          <h3 style="color: var(--accent);">A. Perbandingan</h3>
+          <p style="font-size: 0.9rem;">Menyandingkan dua hal berbeda berdasarkan kemiripan sifat.</p>
+          <ul style="font-size: 0.85rem;">
+            <li><b>Personifikasi:</b> <i>"Lampu jalan itu <u>setia menjaga</u> setiap langkahku."</i> (Benda mati diberi sifat manusia).</li>
+            <li><b>Metafora:</b> <i>"Ia adalah <u>kuda hitam</u> dalam kompetisi ini."</i> (Analogi langsung tanpa kata penghubung).</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="color: var(--accent);">B. Pertentangan</h3>
+          <p style="font-size: 0.9rem;">Menggunakan kontradiksi untuk memperkuat kesan.</p>
+          <ul style="font-size: 0.85rem;">
+            <li><b>Hiperbola:</b> <i>"Suaranya yang merdu mampu <u>menghentikan waktu</u>."</i> (Dilebih-lebihkan secara ekstrem).</li>
+            <li><b>Litotes:</b> <i>"Apalah arti <u>secarik kertas</u> ini bagi Anda."</i> (Mengecilkan fakta untuk merendah).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr style="margin: 40px 0; border: 0; border-top: 1px solid var(--border);">
+
+    <section>
+      <h2>3. Tabel Perbandingan Analitis</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr style="background: rgba(255, 204, 0, 0.2);">
+              <th>Nama Majas</th>
+              <th>Mekanisme Kerja</th>
+              <th>Karakteristik Linguistik</th>
+              <th>Tujuan Komunikasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Personifikasi</b></td>
+              <td>Humanisasi</td>
+              <td>Subjek benda mati + Predikat insani</td>
+              <td>Menghidupkan suasana/objek</td>
+            </tr>
+            <tr>
+              <td><b>Metafora</b></td>
+              <td>Substitusi</td>
+              <td>Pemindahan label (A adalah B)</td>
+              <td>Menyingkat deskripsi kompleks</td>
+            </tr>
+            <tr>
+              <td><b>Hiperbola</b></td>
+              <td>Amplifikasi</td>
+              <td>Ukuran/intensitas yang tidak logis</td>
+              <td>Menarik perhatian dramatis</td>
+            </tr>
+            <tr>
+              <td><b>Litotes</b></td>
+              <td>Reduksi</td>
+              <td>Penyangkalan kualitas positif</td>
+              <td>Menjaga kesantunan/etika</td>
+            </tr>
+            <tr>
+              <td><b>Ironi</b></td>
+              <td>Inversi</td>
+              <td>Makna literal $\neq$ Maksud asli</td>
+              <td>Menyindir secara tersirat</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+
+<section class="visual-gallery">
+  <h2>Representasi Visual</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item card">
+      <img src="https://picsum.photos/id/452/600/400" alt="Personifikasi">
+      <div class="overlay"><span>Personifikasi</span><p>"Pena itu menari dengan indahnya."</p></div>
+    </div>
+    <div class="gallery-item card">
+      <img src="https://picsum.photos/id/24/600/400" alt="Metafora">
+      <div class="overlay"><span>Metafora</span><p>"Buku adalah jendela ilmu."</p></div>
+    </div>
+    <div class="gallery-item card">
+      <img src="https://picsum.photos/id/10/600/400" alt="Hiperbola">
+      <div class="overlay"><span>Hiperbola</span><p>"Setinggi langit cita-citanya."</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Tugas Bahasa Indonesia - SMP 17 Malang</footer>
+
+<script>
+  // Transisi Loading Halaman
+  document.getElementById('btn-kelompok').addEventListener('click', function(e) {
+    e.preventDefault();
+    let url = this.href;
+    document.body.style.opacity = '0';
+    document.body.style.transition = '0.5s';
+    document.body.style.filter = 'blur(10px)';
+    setTimeout(() => { window.location.href = url; }, 500);
+  });
+
+  // Animasi Scroll Card
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('show');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.card').forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
